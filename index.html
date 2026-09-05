@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transit Apps by Bill Chan</title>
-  <meta name="description" content="Apple Watch and iOS transit apps — YouBike Nearby for Taiwan, BB Timetable for Berlin & Brandenburg." />
+  <title>Apps by Bill Chan</title>
+  <meta name="description" content="Apple Watch and iOS apps — YouBike Nearby for Taiwan, BB Timetable for Berlin &amp; Brandenburg, Zone Vibrate for heart-rate zone training, and 周易占卜 for the I Ching." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -17,6 +17,7 @@
       --accent-youbike: #28a745;
       --accent-berlin: #0071e3;
       --accent-iching: #c4932b;
+      --accent-zone: #ff2d55;
       --radius: 20px;
       --max-w: 960px;
     }
@@ -159,6 +160,7 @@
     .youbike::before { background: var(--accent-youbike); }
     .berlin::before  { background: var(--accent-berlin); }
     .iching::before  { background: var(--accent-iching); }
+    .zonevibrate::before { background: var(--accent-zone); }
 
     /* Left: content */
     .card-content { padding: 48px 48px 44px; }
@@ -209,6 +211,7 @@
     .youbike .btn-store { background: var(--accent-youbike); }
     .berlin  .btn-store { background: var(--accent-berlin); }
     .iching  .btn-store { background: var(--accent-iching); }
+    .zonevibrate .btn-store { background: var(--accent-zone); }
     .btn-store svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
     .version-label { font-size: 12px; color: var(--secondary); }
 
@@ -221,6 +224,7 @@
     .youbike .card-screenshots { background: linear-gradient(160deg, #d4f0dc 0%, #b8e5c4 100%); }
     .berlin  .card-screenshots { background: linear-gradient(160deg, #d0e8ff 0%, #b8d5f8 100%); }
     .iching  .card-screenshots { background: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%); }
+    .zonevibrate .card-screenshots { background: linear-gradient(160deg, #ffe3ec 0%, #e8d9ff 100%); }
 
     .screenshot-frame {
       width: 130px; flex-shrink: 0;
@@ -398,6 +402,11 @@
 
     /* Remove now-unused section styles */
     /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-right { gap: 14px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
+    }
     @media (max-width: 768px) {
       .app-card { grid-template-columns: 1fr; }
       .card-screenshots { min-height: 200px; padding: 24px 24px 0; }
@@ -436,6 +445,7 @@
       <ul class="nav-links">
         <li><a href="#youbike">YouBike</a></li>
         <li><a href="#berlin">BB Timetable</a></li>
+        <li><a href="#zonevibrate">Zone Vibrate</a></li>
         <li><a href="#iching">周易占卜</a></li>
         <li><a href="#lab" data-i18n="nav.lab">Lab</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
@@ -461,12 +471,16 @@
       <span>BB Timetable</span>
     </div>
     <div class="hero-chip">
+      <img src="assets/zonevibrate-icon.png" alt="Zone Vibrate" />
+      <span>Zone Vibrate</span>
+    </div>
+    <div class="hero-chip">
       <img src="assets/iching-icon.png" alt="周易占卜" />
       <span>周易占卜</span>
     </div>
   </div>
-  <h1 data-i18n="hero.title">Three apps.<br>One developer.</h1>
-  <p data-i18n="hero.subtitle">Transit in Taiwan. Transit in Berlin. Ancient wisdom, anywhere. All made for the wrist.</p>
+  <h1 data-i18n="hero.title">Four apps.<br>One developer.</h1>
+  <p data-i18n="hero.subtitle">Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Ancient wisdom, anywhere. All made for the wrist.</p>
   <div class="hero-cta">
     <a class="btn-coffee" href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">
       <span class="coffee-emoji">☕</span>
@@ -681,6 +695,97 @@
     </div>
   </div>
 
+  <!-- Zone Vibrate -->
+  <div class="app-card zonevibrate" id="zonevibrate">
+    <div class="card-content">
+      <div class="app-header">
+        <div class="app-icon">
+          <img src="assets/zonevibrate-icon.png" alt="Zone Vibrate icon" />
+        </div>
+        <div class="app-title-block">
+          <div class="app-name" data-i18n="zone.name">Zone Vibrate</div>
+          <div class="app-subtitle" data-i18n="zone.subtitle">Heart-rate zone training for Apple Watch</div>
+          <div class="platform-tags">
+            <span class="tag">Apple Watch</span>
+            <span class="tag">iPhone</span>
+            <span class="tag" data-i18n="zone.tag.sport">Cycling · Running · Walking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-prose" data-i18n="zone.prose"></div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">📳</div>
+          <div class="feature-name" data-i18n="zone.f1.name">Buzz When You Drift</div>
+          <div class="feature-desc" data-i18n="zone.f1.desc">Above your zone, below your zone — a different cue for each. Nothing to read.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">▶️</div>
+          <div class="feature-name" data-i18n="zone.f2.name">One-Tap Restart</div>
+          <div class="feature-desc" data-i18n="zone.f2.desc">It remembers the zones you trained last. One tap starts the same workout again.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚲</div>
+          <div class="feature-name" data-i18n="zone.f3.name">Rotated Face</div>
+          <div class="feature-desc" data-i18n="zone.f3.desc">Turn the whole display to your bar angle with the crown. Made for a bike cockpit.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⏱️</div>
+          <div class="feature-name" data-i18n="zone.f4.name">Speed &amp; Pace</div>
+          <div class="feature-desc" data-i18n="zone.f4.desc">The ring is a speed gauge, marked at your fastest moment. Tap it for min/km.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💨</div>
+          <div class="feature-name" data-i18n="zone.f5.name">Wind on the Dial</div>
+          <div class="feature-desc" data-i18n="zone.f5.desc">Where the wind is coming from, against the way you are pointed. Plus temperature and forecast.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🗺️</div>
+          <div class="feature-name" data-i18n="zone.f6.name">Summary &amp; Route</div>
+          <div class="feature-desc" data-i18n="zone.f6.desc">Distance, average and max heart rate, energy, steps — and the route you rode. Export to Strava.</div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a class="btn-store" href="https://apps.apple.com/us/app/zone-vibrate/id6447105020" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
+          <span data-i18n="cta.appstore">Download on the App Store</span>
+        </a>
+        <span class="version-label">v2.5</span>
+      </div>
+    </div>
+
+    <div class="card-screenshots">
+      <div class="watch-row">
+        <div class="watch-frame">
+          <img src="assets/zonevibrate-watch-0.png" alt="Zone Vibrate Watch heart-rate meter" loading="lazy" />
+        </div>
+        <div class="watch-frame raised">
+          <img src="assets/zonevibrate-watch-1.png" alt="Zone Vibrate Watch rotated face for cycling" loading="lazy" />
+        </div>
+        <div class="watch-frame">
+          <img src="assets/zonevibrate-watch-2.png" alt="Zone Vibrate Watch weather and wind dial" loading="lazy" />
+        </div>
+        <div class="watch-frame raised">
+          <img src="assets/zonevibrate-watch-3.png" alt="Zone Vibrate Watch workout summary with route map" loading="lazy" />
+        </div>
+      </div>
+      <div class="screenshot-row">
+        <div class="screenshot-frame">
+          <img src="assets/zonevibrate-iphone-0.png" alt="Zone Vibrate iPhone welcome" loading="lazy" />
+        </div>
+        <div class="screenshot-frame raised">
+          <img src="assets/zonevibrate-iphone-1.png" alt="Zone Vibrate iPhone heart-rate zones" loading="lazy" />
+        </div>
+        <div class="screenshot-frame">
+          <img src="assets/zonevibrate-iphone-2.png" alt="Zone Vibrate iPhone one-tap restart" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- iChing -->
   <div class="app-card iching" id="iching">
     <div class="card-content">
@@ -811,6 +916,10 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.649 5.903-5.649zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         X / Twitter
       </a>
+      <a href="https://www.linkedin.com/in/billypchan/" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
       <a href="mailto:billypchan@gmail.com">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         <span data-i18n="about.contact">Contact</span>
@@ -824,8 +933,7 @@
 </section>
 
 <footer>
-  <p>© 2026 Bill Chan · <a href="https://github.com/billypchan/">GitHub</a> · <a href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">☕ Buy me a coffee</a> · <a href="/privacy">Privacy</a></p>
-  <p>© 2026 Bill Chan · <a href="https://github.com/billypchan/">GitHub</a> · <a href="/privacy/">Privacy</a></p>
+  <p>© 2026 Bill Chan · <a href="https://github.com/billypchan/">GitHub</a> · <a href="https://www.linkedin.com/in/billypchan/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">☕ Buy me a coffee</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
 
 <script>
@@ -835,8 +943,8 @@ const i18n = {
     "nav.about": "About",
     "nav.lab": "Lab",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "Three apps.<br>One developer.",
-    "hero.subtitle": "Transit in Taiwan. Transit in Berlin. Ancient wisdom, anywhere. All made for the wrist.",
+    "hero.title": "Four apps.<br>One developer.",
+    "hero.subtitle": "Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Ancient wisdom, anywhere. All made for the wrist.",
     "youbike.name": "YouBike Nearby",
     "youbike.subtitle": "Discover & Ride for YouBike",
     "youbike.region": "Taiwan",
@@ -856,6 +964,16 @@ const i18n = {
     "berlin.f4.name": "Apple Watch", "berlin.f4.desc": "Nearby stops, departures, journey planning on your wrist.",
     "berlin.f5.name": "Favorites", "berlin.f5.desc": "Your lines, your directions. Pinned to the top.",
     "berlin.f6.name": "Smart Notifications", "berlin.f6.desc": "Next stop, platform, transfer. AI summaries on iOS 26+.",
+    "zone.name": "Zone Vibrate",
+    "zone.subtitle": "Heart-rate zone training for Apple Watch",
+    "zone.tag.sport": "Cycling · Running · Walking",
+    "zone.prose": "Head down, legs turning.\nYour heart slips out of the zone.\n\nA buzz on the wrist — nothing to read, nothing to tap.\nYou ease off, and it stops.\n\nThat's how it works.",
+    "zone.f1.name": "Buzz When You Drift", "zone.f1.desc": "Above your zone, below your zone — a different cue for each. Nothing to read.",
+    "zone.f2.name": "One-Tap Restart", "zone.f2.desc": "It remembers the zones you trained last. One tap starts the same workout again.",
+    "zone.f3.name": "Rotated Face", "zone.f3.desc": "Turn the whole display to your bar angle with the crown. Made for a bike cockpit.",
+    "zone.f4.name": "Speed & Pace", "zone.f4.desc": "The ring is a speed gauge, marked at your fastest moment. Tap it for min/km.",
+    "zone.f5.name": "Wind on the Dial", "zone.f5.desc": "Where the wind is coming from, against the way you are pointed. Plus temperature and forecast.",
+    "zone.f6.name": "Summary & Route", "zone.f6.desc": "Distance, average and max heart rate, energy, steps — and the route you rode. Export to Strava.",
     "iching.name": "周易占卜",
     "iching.subtitle": "I Ching · 64 Hexagrams",
     "iching.region": "Chinese",
@@ -886,8 +1004,8 @@ const i18n = {
     "nav.about": "關於",
     "nav.lab": "實驗室",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "三款應用，<br>一位開發者。",
-    "hero.subtitle": "台灣騎車、柏林搭車、隨時起卦。為手腕而生。",
+    "hero.title": "四款應用，<br>一位開發者。",
+    "hero.subtitle": "台灣騎車、柏林搭車、心率區間訓練、隨時起卦。為手腕而生。",
     "youbike.name": "YouBike在哪",
     "youbike.subtitle": "發現、定位、騎行：您的 YouBike 必備助手",
     "youbike.region": "台灣",
@@ -907,6 +1025,16 @@ const i18n = {
     "berlin.f4.name": "Apple Watch", "berlin.f4.desc": "附近站點、班次、旅程規劃——抬腕即看。",
     "berlin.f5.name": "最愛路線", "berlin.f5.desc": "你的線路與方向，釘在最上方。",
     "berlin.f6.name": "智慧通知", "berlin.f6.desc": "下一站、月台、換車資訊，iOS 26 支援 AI 摘要。",
+    "zone.name": "Zone Vibrate",
+    "zone.subtitle": "Apple Watch 心率區間訓練",
+    "zone.tag.sport": "單車・跑步・健走",
+    "zone.prose": "低著頭，踩著踏板。\n心率悄悄離開了區間。\n\n手腕震一下——\n不用看，不用點。\n放鬆一點，它就停了。",
+    "zone.f1.name": "離開區間就震動", "zone.f1.desc": "高於區間、低於區間，各有不同提示。不必低頭查看。",
+    "zone.f2.name": "一鍵重新開始", "zone.f2.desc": "自動記住上次訓練的區間，一鍵即可用同樣設定再來一次。",
+    "zone.f3.name": "旋轉錶面", "zone.f3.desc": "用數位錶冠把整個畫面轉到你的把手角度。為單車騎士設計。",
+    "zone.f4.name": "速度與配速", "zone.f4.desc": "外圈即是速度錶，標示本次最高速。輕點可切換成分速（min/km）。",
+    "zone.f5.name": "錶面風向", "zone.f5.desc": "風從哪裡來，對照你正面向的方向。另有氣溫與天氣預報。",
+    "zone.f6.name": "訓練摘要與路線", "zone.f6.desc": "距離、平均與最高心率、消耗熱量、步數，以及你騎過的路線。可匯出到 Strava。",
     "iching.name": "周易占卜",
     "iching.subtitle": "六十四卦全文・揲蓍占卜術",
     "iching.region": "中文",
@@ -937,8 +1065,8 @@ const i18n = {
     "nav.about": "Über",
     "nav.lab": "Labor",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "Drei Apps.<br>Ein Entwickler.",
-    "hero.subtitle": "Fahrrad in Taiwan. Zug in Berlin. I Ging überall. Fürs Handgelenk gemacht.",
+    "hero.title": "Vier Apps.<br>Ein Entwickler.",
+    "hero.subtitle": "Fahrrad in Taiwan. Zug in Berlin. Pulszonen auf dem Rad. I Ging überall. Fürs Handgelenk gemacht.",
     "youbike.name": "YouBike Nearby",
     "youbike.subtitle": "Entdecken & Fahren mit YouBike",
     "youbike.region": "Taiwan",
@@ -958,6 +1086,16 @@ const i18n = {
     "berlin.f4.name": "Apple Watch", "berlin.f4.desc": "Nahe Haltestellen, Abfahrten, Reiseplanung am Handgelenk.",
     "berlin.f5.name": "Favoriten", "berlin.f5.desc": "Deine Linien und Richtungen. Oben angepinnt.",
     "berlin.f6.name": "Smarte Benachrichtigungen", "berlin.f6.desc": "Nächste Haltestelle, Bahnsteig, Anschluss. KI-Zusammenfassung ab iOS 26.",
+    "zone.name": "Zone Vibrate",
+    "zone.subtitle": "Herzfrequenz-Zonentraining für die Apple Watch",
+    "zone.tag.sport": "Radfahren · Laufen · Gehen",
+    "zone.prose": "Kopf unten, Beine drehen.\nDein Puls rutscht aus der Zone.\n\nEin Summen am Handgelenk — nichts zu lesen, nichts zu tippen.\nDu nimmst zurück, und es hört auf.\n\nSo funktioniert es.",
+    "zone.f1.name": "Summt, wenn du abdriftest", "zone.f1.desc": "Über der Zone, unter der Zone — jeweils ein eigenes Signal. Nichts zum Ablesen.",
+    "zone.f2.name": "Neustart mit einem Tipp", "zone.f2.desc": "Merkt sich die zuletzt trainierten Zonen. Ein Tipp startet dasselbe Training erneut.",
+    "zone.f3.name": "Gedrehte Anzeige", "zone.f3.desc": "Dreh die ganze Anzeige mit der Krone auf deinen Lenkerwinkel. Fürs Fahrrad-Cockpit gemacht.",
+    "zone.f4.name": "Tempo & Pace", "zone.f4.desc": "Der Ring ist ein Tachometer, markiert an deinem schnellsten Moment. Antippen für min/km.",
+    "zone.f5.name": "Wind auf dem Zifferblatt", "zone.f5.desc": "Woher der Wind kommt, gegen deine Blickrichtung. Dazu Temperatur und Vorhersage.",
+    "zone.f6.name": "Zusammenfassung & Route", "zone.f6.desc": "Distanz, mittlere und maximale Herzfrequenz, Energie, Schritte — und die gefahrene Route. Export zu Strava.",
     "iching.name": "周易占卜",
     "iching.subtitle": "I Ching · 64 Hexagramme",
     "iching.region": "Chinesisch",
