@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy policies — Apps by Bill Chan</title>
+  <meta name="description" content="Privacy policies for YouBike Nearby, 周易占卜 (I Ching), and Big Two." />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: #d2d2d7;
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --max-w: 720px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 24px; height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .page { max-width: var(--max-w); margin: 0 auto; padding: 64px 24px 96px; }
+    .page-eyebrow {
+      font-size: 12px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--secondary); margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px); font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.15; margin-bottom: 12px;
+    }
+    .lead { font-size: 16px; line-height: 1.7; color: #3a3a3f; margin-bottom: 32px; }
+    .policy {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border-radius: 16px;
+      padding: 22px 24px; margin-bottom: 12px;
+    }
+    .policy:hover { background: #ececf1; }
+    .policy h2 { font-size: 18px; letter-spacing: -.01em; margin-bottom: 6px; }
+    .policy p { font-size: 15px; line-height: 1.55; color: var(--secondary); }
+    .policy span { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: #0071e3; }
+    footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; }
+    footer p { font-size: 13px; color: var(--secondary); }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Apps by Bill Chan</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page">
+  <p class="page-eyebrow">Bill Chan</p>
+  <h1>Privacy policies</h1>
+  <p class="lead">Each app has its own policy. Pick the one that matches the app you installed.</p>
+  <a class="policy" href="/privacy/">
+    <h2>YouBike Nearby</h2>
+    <p>Taiwan YouBike stations on Apple Watch and iPhone. Location stays on the device. Ads are served by Google AdMob.</p>
+    <span>Read the policy</span>
+  </a>
+  <a class="policy" href="/privacy.html">
+    <h2>周易占卜 (I Ching)</h2>
+    <p>The I Ching on iPhone, Apple Watch, and Android. Readings stay on the device. Ads are served by Google AdMob.</p>
+    <span>Read the policy</span>
+  </a>
+  <a class="policy" href="/bigtwo-privacy.html">
+    <h2>Big Two 鋤大弟</h2>
+    <p>The card game on iPhone and Apple Watch. The game itself collects nothing. A banner ad is served by Google AdMob.</p>
+    <span>Read the policy</span>
+  </a>
+</div>
+<footer>
+  <p>© 2026 Bill Chan &nbsp;·&nbsp; <a href="/">Home</a> &nbsp;·&nbsp; <a href="https://github.com/billypchan/">GitHub</a></p>
+</footer>
+</body>
+</html>

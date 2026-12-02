@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apps by Bill Chan</title>
   <meta name="description" content="Apps by Bill Chan — YouBike Nearby, BB Timetable, Zone Vibrate, Big Two 鋤大弟 for iPhone and Apple Watch, and 周易占卜 (I Ching) on the App Store and Google Play." />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:title" content="Apps by Bill Chan" />
+  <meta property="og:description" content="Apps by Bill Chan — YouBike Nearby, BB Timetable, Zone Vibrate, Big Two 鋤大弟 for iPhone and Apple Watch, and 周易占卜 (I Ching) on the App Store and Google Play." />
+  <meta property="og:image" content="https://billypchan.github.io/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://billypchan.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apps by Bill Chan" />
+  <meta name="twitter:description" content="Apps by Bill Chan — YouBike Nearby, BB Timetable, Zone Vibrate, Big Two 鋤大弟 for iPhone and Apple Watch, and 周易占卜 (I Ching) on the App Store and Google Play." />
+  <meta name="twitter:image" content="https://billypchan.github.io/assets/og.jpg" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -288,23 +301,6 @@
     }
     .about-links a:hover { opacity: .7; }
 
-    /* ── HERO COFFEE ── */
-    .hero-cta {
-      margin-top: 28px;
-      display: flex; justify-content: center;
-    }
-    .btn-coffee {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 980px;
-      font-size: 14px; font-weight: 600;
-      text-decoration: none; color: #1d1d1f;
-      background: #FFDD00;
-      box-shadow: 0 4px 12px rgba(0,0,0,.08);
-      transition: transform .15s, box-shadow .15s;
-    }
-    .btn-coffee:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.14); }
-    .btn-coffee .coffee-emoji { font-size: 16px; }
-
     /* ── LAB SECTION ── */
     .lab {
       background: var(--surface);
@@ -434,6 +430,9 @@
       .nav-links a { font-size: 13px; white-space: nowrap; }
       .lang-switcher { flex-shrink: 0; }
     }
+    @media (max-width: 700px) {
+      .nav-app { display: none; }
+    }
     @media (max-width: 768px) {
       .app-card { grid-template-columns: 1fr; }
       .card-screenshots { min-height: 200px; padding: 24px 24px 0; }
@@ -470,11 +469,11 @@
     <a href="#" class="nav-logo" data-i18n="nav.title">Apps by Bill Chan</a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#bigtwo" data-i18n="nav.bigtwo">Big Two</a></li>
-        <li><a href="#youbike">YouBike</a></li>
-        <li><a href="#berlin">BB Timetable</a></li>
-        <li><a href="#zonevibrate">Zone Vibrate</a></li>
-        <li><a href="#iching">周易占卜</a></li>
+        <li class="nav-app"><a href="#bigtwo" data-i18n="nav.bigtwo">Big Two</a></li>
+        <li class="nav-app"><a href="#youbike">YouBike</a></li>
+        <li class="nav-app"><a href="#berlin">BB Timetable</a></li>
+        <li class="nav-app"><a href="#zonevibrate">Zone Vibrate</a></li>
+        <li class="nav-app"><a href="#iching">周易占卜</a></li>
         <li><a href="#lab" data-i18n="nav.lab">Lab</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
       </ul>
@@ -513,12 +512,6 @@
   </div>
   <h1 data-i18n="hero.title">Five apps.<br>One developer.</h1>
   <p data-i18n="hero.subtitle">Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Big Two, from the 1999 handheld. The I Ching on your wrist — and on Android.</p>
-  <div class="hero-cta">
-    <a class="btn-coffee" href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">
-      <span class="coffee-emoji">☕</span>
-      <span data-i18n="cta.coffee">Buy me a coffee</span>
-    </a>
-  </div>
 </section>
 
 <!-- APPS -->
@@ -666,7 +659,7 @@
       </div>
 
       <div class="card-footer">
-        <a class="btn-store" href="https://apps.apple.com/us/app/youbike%E5%9C%A8%E5%93%AA/id6477900867" target="_blank" rel="noopener">
+        <a class="btn-store" href="https://apps.apple.com/app/id6477900867" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
@@ -776,7 +769,7 @@
       </div>
 
       <div class="card-footer">
-        <a class="btn-store" href="https://apps.apple.com/de/app/berlin-time-table/id6504204211" target="_blank" rel="noopener">
+        <a class="btn-store" href="https://apps.apple.com/app/id6504204211" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
@@ -866,7 +859,7 @@
       </div>
 
       <div class="card-footer">
-        <a class="btn-store" href="https://apps.apple.com/us/app/zone-vibrate/id6447105020" target="_blank" rel="noopener">
+        <a class="btn-store" href="https://apps.apple.com/app/id6447105020" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
@@ -957,7 +950,7 @@
       </div>
 
       <div class="card-footer">
-        <a class="btn-store" href="https://apps.apple.com/us/app/%E5%91%A8%E6%98%93%E5%8D%A0%E5%8D%9C/id1281739482" target="_blank" rel="noopener">
+        <a class="btn-store" href="https://apps.apple.com/app/id1281739482" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
@@ -971,24 +964,24 @@
     <div class="card-screenshots">
       <div class="watch-row">
         <div class="watch-frame">
-          <img src="assets/iching-watch-0.png" alt="iChing Watch divination" loading="lazy" />
+          <img src="assets/iching-watch-0.jpg" alt="iChing Watch divination" loading="lazy" />
         </div>
         <div class="watch-frame raised">
-          <img src="assets/iching-watch-1.png" alt="iChing Watch result" loading="lazy" />
+          <img src="assets/iching-watch-1.jpg" alt="iChing Watch result" loading="lazy" />
         </div>
         <div class="watch-frame">
-          <img src="assets/iching-watch-2.png" alt="iChing Watch hexagram" loading="lazy" />
+          <img src="assets/iching-watch-2.jpg" alt="iChing Watch hexagram" loading="lazy" />
         </div>
       </div>
       <div class="screenshot-row">
         <div class="screenshot-frame">
-          <img src="assets/iching-iphone-0.png" alt="iChing divination result" loading="lazy" />
+          <img src="assets/iching-iphone-0.jpg" alt="iChing divination result" loading="lazy" />
         </div>
         <div class="screenshot-frame raised">
-          <img src="assets/iching-iphone-1.png" alt="iChing hexagram detail" loading="lazy" />
+          <img src="assets/iching-iphone-1.jpg" alt="iChing hexagram detail" loading="lazy" />
         </div>
         <div class="screenshot-frame">
-          <img src="assets/iching-iphone-2.png" alt="iChing explore grid" loading="lazy" />
+          <img src="assets/iching-iphone-2.jpg" alt="iChing explore grid" loading="lazy" />
         </div>
       </div>
     </div>
@@ -1052,7 +1045,7 @@
 </section>
 
 <footer>
-  <p>© 2026 Bill Chan · <a href="https://github.com/billypchan/">GitHub</a> · <a href="https://www.linkedin.com/in/billypchan/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">☕ Buy me a coffee</a> · <a href="/privacy/">Privacy</a></p>
+  <p>© 2026 Bill Chan · <a href="https://github.com/billypchan/">GitHub</a> · <a href="https://www.linkedin.com/in/billypchan/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">☕ Buy me a coffee</a> · <a href="/policies.html">Privacy</a></p>
 </footer>
 
 <script>
@@ -1223,7 +1216,7 @@ const i18n = {
     "youbike.f6.name": "Lesezeichen", "youbike.f6.desc": "Lieblingsstationen auf Uhr, iPhone und Widget synchronisiert.",
     "berlin.name": "BB Fahrplan",
     "berlin.subtitle": "Berlin & Brandenburg Verkehr",
-    "berlin.prose": "Zwei Minuten, steht da.\nDann eine.\nDann fahren die Türen zu.\n\nHandgelenk hoch —\ndieselbe Linie, derselber Bahnsteig,\nschon vorher gewusst.\n\nSo fängt es an.",
+    "berlin.prose": "Zwei Minuten, steht da.\nDann eine.\nDann fahren die Türen zu.\n\nHandgelenk hoch —\ndieselbe Linie, derselbe Bahnsteig,\nschon vorher gewusst.\n\nSo fängt es an.",
     "berlin.f1.name": "Live-Abfahrten", "berlin.f1.desc": "U-Bahn, S-Bahn, Tram, Bus, Regionalbahn. Verspätungen markiert.",
     "berlin.f2.name": "Reiseplaner", "berlin.f2.desc": "Von Tür zu Tür. Neue Route ab deinem Standort.",
     "berlin.f3.name": "Live Activities", "berlin.f3.desc": "Sperrbildschirm & Dynamic Island — jeden Schritt verfolgt.",
