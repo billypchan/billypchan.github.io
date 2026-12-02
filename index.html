@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apps by Bill Chan</title>
-  <meta name="description" content="Apple Watch and iOS apps — YouBike Nearby for Taiwan, BB Timetable for Berlin &amp; Brandenburg, Zone Vibrate for heart-rate zone training, and 周易占卜 for the I Ching." />
+  <meta name="description" content="Apps by Bill Chan — YouBike Nearby, BB Timetable, Zone Vibrate, Big Two 鋤大弟 for iPhone and Apple Watch, and 周易占卜 (I Ching) on the App Store and Google Play." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,11 +18,13 @@
       --accent-berlin: #0071e3;
       --accent-iching: #c4932b;
       --accent-zone: #ff2d55;
+      --accent-bigtwo: #0d7a14;
       --radius: 20px;
       --max-w: 960px;
     }
 
     html { scroll-behavior: smooth; }
+    .app-card, .lab, .about { scroll-margin-top: 68px; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
@@ -42,18 +44,19 @@
     .nav-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 24px;
-      height: 52px;
+      padding: 8px 24px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
     .nav-logo {
       font-size: 15px; font-weight: 600;
       color: var(--text); text-decoration: none; letter-spacing: -0.2px;
     }
-    .nav-right { display: flex; align-items: center; gap: 24px; }
-    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links { display: flex; gap: 16px; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
     .nav-links a {
       font-size: 14px; color: var(--secondary);
       text-decoration: none; transition: color .15s;
@@ -82,6 +85,17 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 40px; padding: 6px 14px 6px 6px;
       font-size: 13px; font-weight: 500; color: var(--text);
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s, border-color .15s;
+    }
+    .hero-chip:hover {
+      transform: translateY(-2px);
+      border-color: #b8b8c0;
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    }
+    .hero-chip:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
     }
     .hero-chip img {
       width: 28px; height: 28px; border-radius: 7px;
@@ -161,6 +175,7 @@
     .berlin::before  { background: var(--accent-berlin); }
     .iching::before  { background: var(--accent-iching); }
     .zonevibrate::before { background: var(--accent-zone); }
+    .bigtwo::before { background: var(--accent-bigtwo); }
 
     /* Left: content */
     .card-content { padding: 48px 48px 44px; }
@@ -181,7 +196,9 @@
       font-size: 11px; font-weight: 500;
       padding: 3px 9px; border-radius: 20px;
       background: rgba(0,0,0,.07); color: var(--secondary);
+      text-decoration: none;
     }
+    a.tag:hover { color: var(--text); }
 
     .app-prose {
       font-size: 15px; line-height: 1.75; color: #3a3a3f;
@@ -212,8 +229,8 @@
     .berlin  .btn-store { background: var(--accent-berlin); }
     .iching  .btn-store { background: var(--accent-iching); }
     .zonevibrate .btn-store { background: var(--accent-zone); }
+    .bigtwo .btn-store { background: var(--accent-bigtwo); }
     .btn-store svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-    .version-label { font-size: 12px; color: var(--secondary); }
 
     /* Right: screenshots */
     .card-screenshots {
@@ -225,6 +242,7 @@
     .berlin  .card-screenshots { background: linear-gradient(160deg, #d0e8ff 0%, #b8d5f8 100%); }
     .iching  .card-screenshots { background: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%); }
     .zonevibrate .card-screenshots { background: linear-gradient(160deg, #ffe3ec 0%, #e8d9ff 100%); }
+    .bigtwo .card-screenshots { background: linear-gradient(160deg, #b6f5b6 0%, #3dcc3d 100%); }
 
     .screenshot-frame {
       width: 130px; flex-shrink: 0;
@@ -403,9 +421,18 @@
     /* Remove now-unused section styles */
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      .nav-right { gap: 14px; }
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: 13px; }
+      .nav-inner { flex-wrap: nowrap; }
+      .nav-logo { white-space: nowrap; flex-shrink: 0; }
+      .nav-right { flex-wrap: nowrap; min-width: 0; gap: 12px; }
+      .nav-links {
+        flex-wrap: nowrap; gap: 14px;
+        justify-content: flex-start;
+        overflow-x: auto; min-width: 0;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 13px; white-space: nowrap; }
+      .lang-switcher { flex-shrink: 0; }
     }
     @media (max-width: 768px) {
       .app-card { grid-template-columns: 1fr; }
@@ -421,7 +448,7 @@
       .app-card { border-radius: 16px; }
       .features-grid { grid-template-columns: 1fr; }
       .hero { padding: 60px 24px 52px; }
-      .nav-links { display: none; }
+      .nav-links a { font-size: 13px; }
       .screenshot-frame { width: 88px; }
       .watch-frame { width: 64px; }
       .lab-grid { grid-template-columns: 1fr; }
@@ -443,6 +470,7 @@
     <a href="#" class="nav-logo" data-i18n="nav.title">Apps by Bill Chan</a>
     <div class="nav-right">
       <ul class="nav-links">
+        <li><a href="#bigtwo" data-i18n="nav.bigtwo">Big Two</a></li>
         <li><a href="#youbike">YouBike</a></li>
         <li><a href="#berlin">BB Timetable</a></li>
         <li><a href="#zonevibrate">Zone Vibrate</a></li>
@@ -462,25 +490,29 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-chips">
-    <div class="hero-chip">
-      <img src="assets/youbike-icon.png" alt="YouBike Nearby" />
+    <a class="hero-chip" href="#bigtwo">
+      <img src="assets/bigtwo-icon.png" alt="" />
+      <span data-i18n="nav.bigtwo">Big Two</span>
+    </a>
+    <a class="hero-chip" href="#youbike">
+      <img src="assets/youbike-icon.png" alt="" />
       <span>YouBike Nearby</span>
-    </div>
-    <div class="hero-chip">
-      <img src="assets/berlin-icon.png" alt="BB Timetable" />
+    </a>
+    <a class="hero-chip" href="#berlin">
+      <img src="assets/berlin-icon.png" alt="" />
       <span>BB Timetable</span>
-    </div>
-    <div class="hero-chip">
-      <img src="assets/zonevibrate-icon.png" alt="Zone Vibrate" />
+    </a>
+    <a class="hero-chip" href="#zonevibrate">
+      <img src="assets/zonevibrate-icon.png" alt="" />
       <span>Zone Vibrate</span>
-    </div>
-    <div class="hero-chip">
-      <img src="assets/iching-icon.png" alt="周易占卜" />
+    </a>
+    <a class="hero-chip" href="#iching">
+      <img src="assets/iching-icon.png" alt="" />
       <span>周易占卜</span>
-    </div>
+    </a>
   </div>
-  <h1 data-i18n="hero.title">Four apps.<br>One developer.</h1>
-  <p data-i18n="hero.subtitle">Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Ancient wisdom, anywhere. All made for the wrist.</p>
+  <h1 data-i18n="hero.title">Five apps.<br>One developer.</h1>
+  <p data-i18n="hero.subtitle">Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Big Two, from the 1999 handheld. The I Ching on your wrist — and on Android.</p>
   <div class="hero-cta">
     <a class="btn-coffee" href="https://buymeacoffee.com/billchan" target="_blank" rel="noopener">
       <span class="coffee-emoji">☕</span>
@@ -491,6 +523,93 @@
 
 <!-- APPS -->
 <div class="apps">
+
+  <!-- Big Two -->
+  <div class="app-card bigtwo" id="bigtwo">
+    <div class="card-content">
+      <div class="app-header">
+        <div class="app-icon">
+          <img src="assets/bigtwo-icon.png" alt="Big Two icon" />
+        </div>
+        <div class="app-title-block">
+          <div class="app-name" data-i18n="bigtwo.name">Big Two</div>
+          <div class="app-subtitle" data-i18n="bigtwo.subtitle">鋤大弟 · the 1999 handheld, remade</div>
+          <div class="platform-tags">
+            <span class="tag">iPhone</span>
+            <span class="tag">Apple Watch</span>
+            <span class="tag" data-i18n="bigtwo.langs">7 languages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-prose" data-i18n="bigtwo.prose"></div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">♦️</div>
+          <div class="feature-name" data-i18n="bigtwo.f1.name">Classic rules</div>
+          <div class="feature-desc" data-i18n="bigtwo.f1.desc">3♦ leads. Singles, pairs, triples, five-card hands. 2♠ is high.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🇭🇰</div>
+          <div class="feature-name" data-i18n="bigtwo.f2.name">Hong Kong rules</div>
+          <div class="feature-desc" data-i18n="bigtwo.f2.desc">Last winner leads. 23456 becomes the biggest straight.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-name" data-i18n="bigtwo.f3.name">Two kinds of bot</div>
+          <div class="feature-desc" data-i18n="bigtwo.f3.desc">Classic plays like 1999. Strong fights every seat, and does not peek.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👆</div>
+          <div class="feature-name" data-i18n="bigtwo.f4.name">Palm gestures</div>
+          <div class="feature-desc" data-i18n="bigtwo.f4.desc">Long-press a rank. Double-tap a suit. Sort by rank or by suit.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⌚</div>
+          <div class="feature-name" data-i18n="bigtwo.f5.name">Apple Watch</div>
+          <div class="feature-desc" data-i18n="bigtwo.f5.desc">The same table on your wrist. Unlocked once, inside the app.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🧮</div>
+          <div class="feature-name" data-i18n="bigtwo.f6.name">Classic scoring</div>
+          <div class="feature-desc" data-i18n="bigtwo.f6.desc">Every card left costs its rank, doubled at ten or more. Ten deals to a game.</div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a class="btn-store" href="https://apps.apple.com/app/id6811548119" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
+          <span data-i18n="cta.appstore">Download on the App Store</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card-screenshots">
+      <div class="watch-row">
+        <div class="watch-frame">
+          <img src="assets/bigtwo-watch-0.png" alt="Big Two on Apple Watch, your lead" loading="lazy" />
+        </div>
+        <div class="watch-frame raised">
+          <img src="assets/bigtwo-watch-1.png" alt="Big Two on Apple Watch, 3 of diamonds selected" loading="lazy" />
+        </div>
+        <div class="watch-frame">
+          <img src="assets/bigtwo-watch-2.png" alt="Big Two on Apple Watch, trick in play" loading="lazy" />
+        </div>
+      </div>
+      <div class="screenshot-row">
+        <div class="screenshot-frame">
+          <img src="assets/bigtwo-iphone-0.jpg" alt="Big Two lead with the 3 of diamonds" loading="lazy" />
+        </div>
+        <div class="screenshot-frame raised">
+          <img src="assets/bigtwo-iphone-1.jpg" alt="Big Two trick, four diamonds played" loading="lazy" />
+        </div>
+        <div class="screenshot-frame">
+          <img src="assets/bigtwo-iphone-2.jpg" alt="Big Two score after a deal" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- YouBike -->
   <div class="app-card youbike" id="youbike">
@@ -551,7 +670,6 @@
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
-        <span class="version-label">v3.9</span>
       </div>
     </div>
 
@@ -662,7 +780,6 @@
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
-        <span class="version-label">v4.9</span>
       </div>
     </div>
 
@@ -753,7 +870,6 @@
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
-        <span class="version-label">v2.5</span>
       </div>
     </div>
 
@@ -845,7 +961,10 @@
           <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.28-2.17 3.82.03 3.02 2.65 4.03 2.68 4.04l-.06.26zm-8.35-16.5C11.23 1.6 13 .5 14.32.5c.05 1.36-.4 2.71-1.2 3.7-.78.97-2.01 1.72-3.26 1.62-.07-1.28.46-2.56 1.5-3.32z"/></svg>
           <span data-i18n="cta.appstore">Download on the App Store</span>
         </a>
-        <span class="version-label">v3.3</span>
+        <a class="btn-store" href="https://play.google.com/store/apps/details?id=com.billypchan.iching" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M4 2.5v19l15.5-9.5L4 2.5z"/></svg>
+          <span data-i18n="cta.play">Get it on Google Play</span>
+        </a>
       </div>
     </div>
 
@@ -906,7 +1025,7 @@
 <section class="about" id="about">
   <div class="about-inner">
     <h2 data-i18n="about.title">Built by Bill Chan</h2>
-    <p data-i18n="about.body">Independent developer making transit on Apple Watch feel like it was always supposed to be there.</p>
+    <p data-i18n="about.body">Independent developer. Transit and training for the wrist, Big Two carried over from a 1999 handheld, and the I Ching on iPhone, Apple Watch, and Android.</p>
     <div class="about-links">
       <a href="https://github.com/billypchan/" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -942,9 +1061,10 @@ const i18n = {
     "nav.title": "Apps by Bill Chan",
     "nav.about": "About",
     "nav.lab": "Lab",
+    "nav.bigtwo": "Big Two",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "Four apps.<br>One developer.",
-    "hero.subtitle": "Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Ancient wisdom, anywhere. All made for the wrist.",
+    "hero.title": "Five apps.<br>One developer.",
+    "hero.subtitle": "Transit in Taiwan. Transit in Berlin. Heart-rate zones on the bike. Big Two, from the 1999 handheld. The I Ching on your wrist — and on Android.",
     "youbike.name": "YouBike Nearby",
     "youbike.subtitle": "Discover & Ride for YouBike",
     "youbike.region": "Taiwan",
@@ -984,7 +1104,18 @@ const i18n = {
     "iching.f4.name": "Text-to-Speech", "iching.f4.desc": "Listen to the full text read aloud. Feel the rhythm of ancient Chinese.",
     "iching.f5.name": "Companion Hexagrams", "iching.f5.desc": "錯卦 and 綜卦 calculated automatically. One tap to navigate.",
     "iching.f6.name": "Reading Record", "iching.f6.desc": "Date, time, and location saved for every divination.",
+    "bigtwo.name": "Big Two",
+    "bigtwo.subtitle": "鋤大弟 · the 1999 handheld, remade",
+    "bigtwo.langs": "7 languages",
+    "bigtwo.prose": "Thirteen cards.\nThree opponents who still play like 1999.\n\nThe 3 of diamonds leads.\nThe 2 of spades ends it.\n\nSame green table. On the phone, and on the wrist.",
+    "bigtwo.f1.name": "Classic rules", "bigtwo.f1.desc": "3♦ leads. Singles, pairs, triples, five-card hands. 2♠ is high.",
+    "bigtwo.f2.name": "Hong Kong rules", "bigtwo.f2.desc": "Last winner leads. 23456 becomes the biggest straight.",
+    "bigtwo.f3.name": "Two kinds of bot", "bigtwo.f3.desc": "Classic plays like 1999. Strong fights every seat, and does not peek.",
+    "bigtwo.f4.name": "Palm gestures", "bigtwo.f4.desc": "Long-press a rank. Double-tap a suit. Sort by rank or by suit.",
+    "bigtwo.f5.name": "Apple Watch", "bigtwo.f5.desc": "The same table on your wrist. Unlocked once, inside the app.",
+    "bigtwo.f6.name": "Classic scoring", "bigtwo.f6.desc": "Every card left costs its rank, doubled at ten or more. Ten deals to a game.",
     "cta.appstore": "Download on the App Store",
+    "cta.play": "Get it on Google Play",
     "cta.coffee": "Buy me a coffee",
     "lab.eyebrow": "Lab",
     "lab.title": "Small web tools",
@@ -995,7 +1126,7 @@ const i18n = {
     "lab.gpx.name": "GPX Splitter",
     "lab.gpx.desc": "Split a long GPX track into smaller files by distance. Per-segment downloads or a single ZIP — works on iPhone.",
     "about.title": "Built by Bill Chan",
-    "about.body": "Independent developer making transit on Apple Watch feel like it was always supposed to be there.",
+    "about.body": "Independent developer. Transit and training for the wrist, Big Two carried over from a 1999 handheld, and the I Ching on iPhone, Apple Watch, and Android.",
     "about.contact": "Contact",
   },
 
@@ -1003,9 +1134,10 @@ const i18n = {
     "nav.title": "Bill Chan 的 Apps",
     "nav.about": "關於",
     "nav.lab": "實驗室",
+    "nav.bigtwo": "鋤大弟",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "四款應用，<br>一位開發者。",
-    "hero.subtitle": "台灣騎車、柏林搭車、心率區間訓練、隨時起卦。為手腕而生。",
+    "hero.title": "五款應用，<br>一位開發者。",
+    "hero.subtitle": "台灣騎車、柏林搭車、心率區間、一九九九年的鋤大弟。隨時起卦——在手腕上，也在 Android。",
     "youbike.name": "YouBike在哪",
     "youbike.subtitle": "發現、定位、騎行：您的 YouBike 必備助手",
     "youbike.region": "台灣",
@@ -1045,7 +1177,18 @@ const i18n = {
     "iching.f4.name": "語音朗讀", "iching.f4.desc": "一鍵聆聽全文朗讀，感受古文的韻律之美。",
     "iching.f5.name": "錯卦・綜卦", "iching.f5.desc": "自動計算錯卦與綜卦，前後卦一鍵導覽。",
     "iching.f6.name": "占問記錄", "iching.f6.desc": "記錄每次占卜的日期、時間與所在地點。",
+    "bigtwo.name": "鋤大弟",
+    "bigtwo.subtitle": "Big Two · 一九九九年掌上機牌局",
+    "bigtwo.langs": "七種語言",
+    "bigtwo.prose": "十三張牌。\n三個對手，打法還是一九九九年那套。\n\n階磚三先出。\n葵扇二收場。\n\n同一張綠色牌桌。在手機上，也在手腕上。",
+    "bigtwo.f1.name": "經典規則", "bigtwo.f1.desc": "階磚 3 先出。單張、對子、三條、五張牌型。葵扇 2 最大。",
+    "bigtwo.f2.name": "香港規則", "bigtwo.f2.desc": "上一舖的贏家先出，23456 成為最大的順子。",
+    "bigtwo.f3.name": "兩種電腦", "bigtwo.f3.desc": "經典電腦照一九九九年的打法。強力電腦見誰都打，而且不偷看。",
+    "bigtwo.f4.name": "掌上機手勢", "bigtwo.f4.desc": "長按選同點，雙擊選同花。可按點數或花色排序。",
+    "bigtwo.f5.name": "Apple Watch", "bigtwo.f5.desc": "同一張牌桌，戴在手腕上。在 App 內一次性解鎖。",
+    "bigtwo.f6.name": "經典計分", "bigtwo.f6.desc": "剩下的牌按點數計分，十張或以上加倍。十舖為一局。",
     "cta.appstore": "在 App Store 下載",
+    "cta.play": "在 Google Play 取得",
     "cta.coffee": "請我喝杯咖啡",
     "lab.eyebrow": "實驗室",
     "lab.title": "小工具",
@@ -1056,7 +1199,7 @@ const i18n = {
     "lab.gpx.name": "GPX 分段工具",
     "lab.gpx.desc": "依距離將長 GPX 軌跡切成多個小檔。可逐段下載或合併成 ZIP——在 iPhone 上也能用。",
     "about.title": "開發者：Bill Chan",
-    "about.body": "獨立開發者，致力於讓 Apple Watch 上的交通體驗，回歸它本來應有的樣子。",
+    "about.body": "獨立開發者。手腕上的交通與訓練、從一九九九年掌上機帶來的鋤大弟，以及 iPhone、Apple Watch 與 Android 上的周易占卜。",
     "about.contact": "聯絡我",
   },
 
@@ -1064,9 +1207,10 @@ const i18n = {
     "nav.title": "Apps von Bill Chan",
     "nav.about": "Über",
     "nav.lab": "Labor",
+    "nav.bigtwo": "Big Two",
     "hero.eyebrow": "Apple Watch · iPhone · Android",
-    "hero.title": "Vier Apps.<br>Ein Entwickler.",
-    "hero.subtitle": "Fahrrad in Taiwan. Zug in Berlin. Pulszonen auf dem Rad. I Ging überall. Fürs Handgelenk gemacht.",
+    "hero.title": "Fünf Apps.<br>Ein Entwickler.",
+    "hero.subtitle": "Fahrrad in Taiwan. Zug in Berlin. Pulszonen auf dem Rad. Big Two vom Handheld von 1999. I Ging am Handgelenk — und auf Android.",
     "youbike.name": "YouBike Nearby",
     "youbike.subtitle": "Entdecken & Fahren mit YouBike",
     "youbike.region": "Taiwan",
@@ -1106,7 +1250,18 @@ const i18n = {
     "iching.f4.name": "Vorlesung", "iching.f4.desc": "Den vollständigen Text vorlesen lassen. Den Rhythmus des klassischen Chinesisch spüren.",
     "iching.f5.name": "Begleit-Hexagramme", "iching.f5.desc": "錯卦 und 綜卦 automatisch berechnet. Ein Tipp zur Navigation.",
     "iching.f6.name": "Lese-Protokoll", "iching.f6.desc": "Datum, Uhrzeit und Ort jeder Orakel-Sitzung gespeichert.",
+    "bigtwo.name": "Big Two",
+    "bigtwo.subtitle": "鋤大弟 · das Handheld von 1999, neu gemacht",
+    "bigtwo.langs": "7 Sprachen",
+    "bigtwo.prose": "Dreizehn Karten.\nDrei Gegner, die noch spielen wie 1999.\n\nKaro-Drei beginnt.\nPik-Zwei beendet.\n\nDerselbe grüne Tisch. Auf dem iPhone und am Handgelenk.",
+    "bigtwo.f1.name": "Klassische Regeln", "bigtwo.f1.desc": "Karo-3 beginnt. Einzelne, Paare, Drillinge, Fünfkarten. Pik-2 ist die höchste Karte.",
+    "bigtwo.f2.name": "Hongkong-Regeln", "bigtwo.f2.desc": "Der Gewinner der letzten Runde beginnt. 23456 wird die größte Straße.",
+    "bigtwo.f3.name": "Zwei Gegner-Arten", "bigtwo.f3.desc": "Klassisch spielt wie 1999. Stark kämpft gegen jeden Platz und schaut nicht in fremde Blätter.",
+    "bigtwo.f4.name": "Palm-Gesten", "bigtwo.f4.desc": "Langes Drücken wählt einen Rang. Doppeltippen eine Farbe. Sortieren nach Rang oder Farbe.",
+    "bigtwo.f5.name": "Apple Watch", "bigtwo.f5.desc": "Derselbe Tisch am Handgelenk. Einmal freigeschaltet, in der App.",
+    "bigtwo.f6.name": "Klassische Wertung", "bigtwo.f6.desc": "Jede liegende Karte kostet ihren Rang, ab zehn Karten doppelt. Zehn Runden sind ein Spiel.",
     "cta.appstore": "Im App Store laden",
+    "cta.play": "Bei Google Play holen",
     "cta.coffee": "Spendier mir einen Kaffee",
     "lab.eyebrow": "Labor",
     "lab.title": "Kleine Web-Tools",
@@ -1117,7 +1272,7 @@ const i18n = {
     "lab.gpx.name": "GPX-Splitter",
     "lab.gpx.desc": "Lange GPX-Tracks nach Distanz in kleinere Dateien aufteilen. Einzeln herunterladen oder als ZIP — funktioniert auch auf dem iPhone.",
     "about.title": "Entwickelt von Bill Chan",
-    "about.body": "Unabhängiger Entwickler — macht Transit auf der Apple Watch so, wie es sich immer angefühlt haben sollte.",
+    "about.body": "Unabhängiger Entwickler. Transit und Training am Handgelenk, Big Two von einem Handheld aus dem Jahr 1999, und das I Ging auf iPhone, Apple Watch und Android.",
     "about.contact": "Kontakt",
   }
 };
